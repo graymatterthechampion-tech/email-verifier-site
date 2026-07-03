@@ -295,9 +295,16 @@ ul {
 .hero-actions {
   margin-top: 32px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 16px;
+}
+
+/* Installer + portable buttons sit side by side, wrapping on small screens */
+.hero-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .hero-meta {
