@@ -1,0 +1,595 @@
+/* ==========================================================================
+   Email List Verifier — landing page styles
+   Plain CSS, no framework. Restyle freely; everything theme-related lives in
+   the :root variables below.
+
+   Sections:
+     1. Theme tokens (:root)
+     2. Base & reset
+     3. Layout helpers (container, sections)
+     4. Buttons
+     5. Header / nav
+     6. Hero
+     7. Features
+     8. Pricing
+     9. Notices
+    10. Footer
+    11. Responsive (mobile)
+   ========================================================================== */
+
+/* 1. Theme tokens ---------------------------------------------------------- */
+:root {
+  /* Brand palette — shield/blue, dark theme */
+  --accent: #3a6df0;
+  --accent-light: #4f8cff;
+  --accent-contrast: #ffffff;
+
+  /* Surfaces */
+  --bg: #0f1115;
+  --bg-alt: #14161c;
+  --surface: #1a1e26;
+  --surface-2: #20252f;
+  --border: #2a2f3a;
+
+  /* Text */
+  --text: #eef1f6;
+  --text-dim: #9aa3b2;
+
+  /* Accents for status notices */
+  --warn: #ffb454;
+  --warn-bg: rgba(255, 180, 84, 0.08);
+  --warn-border: rgba(255, 180, 84, 0.32);
+
+  /* Shape & motion */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --maxw: 1120px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 2. Base & reset ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 3. Layout helpers -------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.section-subtitle {
+  margin-top: 12px;
+  color: var(--text-dim);
+  font-size: 17px;
+}
+
+/* 4. Buttons --------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-primary:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-light);
+  color: var(--accent-light);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.btn-lg {
+  padding: 15px 26px;
+  font-size: 16px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* 5. Header / nav ---------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 17, 21, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  color: var(--accent-light);
+}
+
+.brand-name {
+  font-size: 16px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.site-nav a {
+  color: var(--text-dim);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-nav a.btn {
+  color: var(--accent-contrast);
+}
+
+/* 6. Hero ------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 80px;
+  /* soft blue glow behind the hero */
+  background:
+    radial-gradient(900px 420px at 78% -8%, rgba(58, 109, 240, 0.22), transparent 60%),
+    radial-gradient(700px 380px at 0% 10%, rgba(79, 140, 255, 0.10), transparent 55%);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(79, 140, 255, 0.12);
+  border: 1px solid rgba(79, 140, 255, 0.28);
+  border-radius: 999px;
+  color: var(--accent-light);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.eyebrow-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.hero-title {
+  margin-top: 20px;
+  font-size: 60px;
+  font-weight: 800;
+}
+
+.hero-tagline {
+  margin-top: 18px;
+  max-width: 560px;
+  color: var(--text-dim);
+  font-size: 19px;
+}
+
+.hero-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-meta {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* Decorative shield badge */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-badge {
+  width: 230px;
+  height: 230px;
+  display: grid;
+  place-items: center;
+  border-radius: 32px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--accent-light), var(--accent));
+  box-shadow: var(--shadow);
+}
+
+.hero-badge svg {
+  width: 120px;
+  height: 120px;
+}
+
+/* 7. Features -------------------------------------------------------------- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature-card {
+  padding: 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(79, 140, 255, 0.5);
+}
+
+.feature-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(79, 140, 255, 0.12);
+  color: var(--accent-light);
+}
+
+.feature-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feature-title {
+  margin-top: 18px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.feature-text {
+  margin-top: 8px;
+  color: var(--text-dim);
+  font-size: 15px;
+}
+
+/* 8. Pricing --------------------------------------------------------------- */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.price-card {
+  position: relative;
+  padding: 32px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* Highlighted (Pro) tier */
+.price-card--featured {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.price-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.price-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.price-amount {
+  margin-top: 12px;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.price-currency {
+  font-size: 26px;
+  font-weight: 700;
+  vertical-align: super;
+  color: var(--text-dim);
+}
+
+.price-period {
+  margin-top: 6px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.price-features {
+  margin: 24px 0;
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.price-features li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* Check bullet drawn in CSS so no extra markup is needed */
+.price-features li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--accent-light);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* 9. Notices --------------------------------------------------------------- */
+.notices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.notice {
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.notice-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.notice p {
+  color: var(--text-dim);
+  font-size: 15px;
+}
+
+.notice-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.notice-warn .notice-title {
+  color: var(--warn);
+}
+
+/* 10. Footer --------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: 28px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-copy {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* 11. Responsive ----------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-badge {
+    width: 150px;
+    height: 150px;
+    border-radius: 24px;
+  }
+
+  .hero-badge svg {
+    width: 78px;
+    height: 78px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .site-nav {
+    gap: 14px;
+  }
+
+  /* Hide text links on small screens; keep the Download button */
+  .site-nav a:not(.btn) {
+    display: none;
+  }
+
+  .hero {
+    padding: 64px 0 56px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .hero-tagline {
+    font-size: 17px;
+  }
+
+  .section-title {
+    font-size: 27px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notices {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

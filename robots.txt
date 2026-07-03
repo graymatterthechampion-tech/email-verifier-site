@@ -1,0 +1,8 @@
+# robots.txt for Email List Verifier landing page
+# Allow all crawlers to index the whole site.
+User-agent: *
+Allow: /
+
+# Sitemap — replace the domain with your real Render URL after deploying,
+# e.g. https://email-verifier-site.onrender.com/sitemap.xml
+Sitemap: https://your-domain.example/sitemap.xml
